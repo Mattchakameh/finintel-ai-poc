@@ -5,7 +5,7 @@ import streamlit as st
 
 
 def render_meeting08():
-    st.markdown("""<div style="padding:1.8rem 2rem;background:#fce281;border-radius:20px;color:#252014"><div style="font-weight:700;letter-spacing:.11em">GW PRAXIS · ADVISOR REVIEW · V1</div><h1 style="margin:.2em 0">FinIntel AI | Meeting Eight</h1><div>Five advisor items, with results and source notebooks.</div></div>""",unsafe_allow_html=True)
+    st.markdown("""<div style="padding:1.8rem 2rem;background:#fce281;border-radius:20px;color:#252014"><div style="font-weight:700;letter-spacing:.11em">GW PRAXIS · ADVISOR REVIEW · V1</div><h1 style="margin:.2em 0">FinIntel AI | Meeting Eight</h1><div>Five advisor items, with development results.</div></div>""",unsafe_allow_html=True)
     st.caption("Development evidence only · Final independent test unopened")
     def table(headers, rows):
         st.dataframe(pd.DataFrame(rows, columns=headers),hide_index=True, use_container_width=True)
