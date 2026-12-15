@@ -22,6 +22,7 @@ from src.meeting03_loader import (
 from src.meeting04_view import render_meeting04
 from src.meeting05_view import render_meeting05
 from src.meeting06_view import render_meeting06
+from src.meeting08_view import render_meeting08
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
@@ -1056,6 +1057,7 @@ def render_meeting07():
     with walkthrough_tab:
         render_walkthrough()
 
+meeting_param = st.query_params.get("meeting")
 dashboard_view = st.sidebar.radio(
     "FinIntel AI Research Dashboard",
     [
@@ -1065,8 +1067,9 @@ dashboard_view = st.sidebar.radio(
         "Meeting 05 — Grounding Audit & Diagnostics",
         "Meeting 06 — Readable Evidence & Next Steps",
         "Meeting 07 — Controlled Evaluation",
+        "Meeting 08 — Advisor Review",
     ],
-    index=5 if st.query_params.get("meeting") == "7" else 4,
+    index={"2": 0, "3": 1, "4": 2, "5": 3, "6": 4, "7": 5, "8": 6}.get(meeting_param, 4),
 )
 
 st.sidebar.caption(
@@ -1075,6 +1078,10 @@ st.sidebar.caption(
     "30 companies × 5 fiscal years × 6 financial concepts. "
     "Meeting 05 separates neural diagnostics from rule-based source extraction."
 )
+
+if dashboard_view == "Meeting 08 — Advisor Review":
+    render_meeting08()
+    st.stop()
 
 if dashboard_view == "Meeting 07 — Controlled Evaluation":
     render_meeting07()
